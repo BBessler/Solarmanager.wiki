@@ -22,4 +22,5 @@ chmod +x setup_docker.sh
 ## Weitere Themen
 
 - **[Backup & Restore](Backup-Restore)** — Datenbank sichern und wiederherstellen
-- **[Updates](Updates)** — Backend und Frontend aktualisieren
+- **[Update Docker](Update-Docker)** — Docker-Installation aktualisieren
+- **[Update Nativ](Update-Nativ)** — Native Installation aktualisieren

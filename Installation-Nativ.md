@@ -150,4 +150,4 @@ sudo systemctl restart apache2
 
 ## Update
 
-Siehe [Updates](Updates).
+Siehe [Update Nativ](Update-Nativ).
