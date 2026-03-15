@@ -1,8 +1,6 @@
 # Native Installation (ohne Docker)
 
-Bei der nativen Installation werden alle Komponenten direkt auf dem System installiert — ohne Docker. Diese Variante eignet sich für Systeme, auf denen Docker nicht gewünscht oder nicht verfügbar ist.
-
-> **Hinweis:** Die Docker-Installation ist die empfohlene Variante. Siehe [Installation mit Docker](Installation-Docker).
+Bei der nativen Installation werden alle Komponenten direkt auf dem System installiert — ohne Docker.
 
 ## Voraussetzungen
 

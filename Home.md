@@ -6,10 +6,10 @@ Energiemanagementsystem zur intelligenten Steuerung von PV-Anlagen, Wallboxen, B
 
 Es gibt zwei Installationswege:
 
-| Variante | Beschreibung | Empfehlung |
-|----------|-------------|------------|
-| **[Installation mit Docker](Installation-Docker)** | MariaDB nativ, Backend + Caddy + Portainer in Docker | **Empfohlen** |
-| **[Native Installation](Installation-Nativ)** | Alles direkt auf dem System (Apache, .NET, MariaDB) | Für Fortgeschrittene |
+| Variante | Beschreibung |
+|----------|-------------|
+| **[Installation mit Docker](Installation-Docker)** | MariaDB nativ, Backend + Caddy + Portainer in Docker |
+| **[Native Installation](Installation-Nativ)** | Alles direkt auf dem System (Apache, .NET, MariaDB) |
 
 ### Schnellstart (Docker)
 
