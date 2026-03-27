@@ -313,7 +313,7 @@ Anbindung über die Stellantis API (ehemals PSA). Gilt für alle Stellantis-Mark
 ### Renault — Cloud-API
 
 **Einrichtung:**
-1. **MY Renault Account** mit verknüpftem Fahrzeug erforderlich: [myrenault.com](https://myrenault.renault.de/)
+1. **MY Renault Account** mit verknüpftem Fahrzeug erforderlich: [myrenault.com](https://myr.renault.de/)
 2. Zugangsdaten im Solarmanager eintragen
 
 ---
