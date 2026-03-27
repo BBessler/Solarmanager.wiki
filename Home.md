@@ -21,6 +21,7 @@ chmod +x setup_docker.sh
 
 ## Weitere Themen
 
+- **[Unterstützte Geräte](Unterstützte-Geräte)** — Alle kompatiblen Geräte mit Einrichtungshinweisen
 - **[Backup & Restore](Backup-Restore)** — Datenbank sichern und wiederherstellen
 - **[Update Docker](Update-Docker)** — Docker-Installation aktualisieren
 - **[Update Nativ](Update-Nativ)** — Native Installation aktualisieren
