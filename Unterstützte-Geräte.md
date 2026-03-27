@@ -24,7 +24,7 @@
 Direkte Kommunikation über Modbus TCP mit dem Huawei-Wechselrichter im lokalen Netzwerk.
 
 **Einrichtung:**
-1. Am Huawei-Wechselrichter die **Modbus-Schnittstelle aktivieren** über die [FusionSolar-App](https://play.google.com/store/apps/details?id=com.huawei.solarconsole) (unter Gerät → Kommunikation → Modbus TCP)
+1. Am Huawei-Wechselrichter die **Modbus-Schnittstelle aktivieren** über die **FusionSolar-App** (unter Gerät → Kommunikation → Modbus TCP)
 2. Wechselrichter muss per **LAN-Kabel** oder **WLAN-Dongle** im selben Netzwerk wie der Solarmanager sein
 3. IP-Adresse des Wechselrichters im Solarmanager eintragen (Standard-Port: 502)
 
@@ -52,7 +52,7 @@ Anbindung über Modbus TCP. Unterstützt SMA-Wechselrichter mit aktivierter Modb
 2. Wechselrichter muss per LAN im selben Netzwerk sein
 3. IP-Adresse des Wechselrichters im Solarmanager eintragen
 
-> 📖 SMA Modbus-Anleitung: [SMA Modbus Interface](https://www.sma.de/produkte/monitoring-control/modbus-schnittstelle)
+> 📖 SMA Modbus-Anleitung: **SMA Modbus Interface**
 
 ### SunSpec (Modbus TCP) — Lokal
 
@@ -62,7 +62,7 @@ Universelle Anbindung für alle Wechselrichter, die den SunSpec-Standard über M
 1. Modbus TCP am Wechselrichter **aktivieren** (Herstellerdokumentation beachten)
 2. IP-Adresse und Port im Solarmanager eintragen
 
-> 📖 SunSpec-Standard: [sunspec.org](https://sunspec.org/)
+> 📖 SunSpec-Standard: **sunspec.org**
 
 
 ### Fronius — Lokal
@@ -76,7 +76,7 @@ Anbindung über die lokale Fronius Solar API v1. Kein Internetzugang erforderlic
 
 **Funktionsumfang:** PV-Leistung, Netzeinspeisung/-bezug, Tages-/Gesamtenergie, PV-Strings, Akkudaten (Gen24 mit Speicher).
 
-> 📖 Fronius Solar API: [fronius.com](https://www.fronius.com/de-de/germany/solarenergie/installateure-partner/technische-daten/alle-produkte/anlagen-monitoring/fronius-solar-api)
+> 📖 Fronius Solar API: **fronius.com**
 
 ### Kostal Plenticore — Lokal
 
@@ -120,7 +120,7 @@ Anbindung über die SolarEdge Monitoring Cloud-API.
 
 > ⚠️ Cloud-API — Internetverbindung erforderlich. Datenaktualisierung ca. alle 15 Minuten.
 
-> 📖 SolarEdge Monitoring API: [knowledge-center.solaredge.com](https://knowledge-center.solaredge.com/sites/kc/files/se_monitoring_api.pdf)
+> 📖 SolarEdge Monitoring API: **knowledge-center.solaredge.com**
 
 ### Growatt — Cloud-API
 
@@ -142,7 +142,7 @@ Anbindung über die Growatt ShineServer Cloud-API.
 Erfassung der Einspeiseleistung eines Balkonkraftwerks über einen Shelly-Energiemesser (z.B. Shelly EM, Shelly Pro 3EM).
 
 **Einrichtung:**
-1. Shelly-Gerät im WLAN einrichten ([Shelly App](https://www.shelly.com/de/app))
+1. Shelly-Gerät im WLAN einrichten (**Shelly App**)
 2. Shelly im selben Netzwerk wie den Solarmanager betreiben
 3. IP-Adresse des Shelly im Solarmanager eintragen
 
@@ -155,7 +155,7 @@ Erfassung der Einspeiseleistung eines Balkonkraftwerks über einen Shelly-Energi
 Steuerung über die lokale HTTP-API. Unterstützt stufenlose Ladestromregelung.
 
 **Einrichtung:**
-1. In der [go-e App](https://go-e.com/de-at/app) die **lokale HTTP-API v2 aktivieren** (Einstellungen → API → HTTP API v2)
+1. In der **go-e App** die **lokale HTTP-API v2 aktivieren** (Einstellungen → API → HTTP API v2)
 2. go-eCharger muss im selben WLAN wie der Solarmanager sein
 3. IP-Adresse der Wallbox im Solarmanager eintragen
 
@@ -203,14 +203,14 @@ Steuerung über die UDP-Schnittstelle der Keba KeContact-Wallboxen.
 2. Wallbox muss per LAN im selben Netzwerk sein
 3. IP-Adresse der Wallbox im Solarmanager eintragen
 
-> 📖 Keba Programmierhandbuch: [keba.com/emobility](https://www.keba.com/de/emobility/service-support/downloads)
+> 📖 Keba Programmierhandbuch: **keba.com**
 
 ### Fronius Wattpilot — Lokal
 
 Anbindung über die lokale WebSocket-API des Fronius Wattpilot.
 
 **Einrichtung:**
-1. Wattpilot im WLAN einrichten ([Fronius Solar.wattpilot App](https://www.fronius.com/de-de/germany/solarenergie/installateure-partner/produkte-loesungen/e-mobilitaet/fronius-wattpilot))
+1. Wattpilot im WLAN einrichten (**Fronius Solar.wattpilot App**)
 2. IP-Adresse und **Wattpilot-Passwort** im Solarmanager eintragen
 
 ### Mennekes, Webasto, Hardy Barth, Heidelberg — Lokal
@@ -226,8 +226,8 @@ Diese Wallboxen werden über ihre jeweilige Modbus-Schnittstelle oder über **OC
 |------------|------|
 | Mennekes | [mennekes.de/emobility](https://www.mennekes.de/emobility/) |
 | Webasto | [webasto-charging.com](https://www.webasto-charging.com/) |
-| Hardy Barth | [hardybarth.com](https://www.hardybarth.com/) |
-| Heidelberg | [heidelberg-wallbox.de](https://www.heidelberg-wallbox.de/) |
+| Hardy Barth | **hardybarth.com** |
+| Heidelberg | **heidelberg-wallbox.de** |
 
 ---
 
@@ -260,7 +260,7 @@ Die Fahrzeuganbindung ermöglicht es, den aktuellen Ladestand (SoC) abzufragen u
 ### Tesla — Cloud-API
 
 **Einrichtung:**
-1. **Tesla-Account** mit registriertem Fahrzeug erforderlich: [tesla.com](https://www.tesla.com/de_de/teslaaccount)
+1. **Tesla-Account** mit registriertem Fahrzeug erforderlich: **tesla.com**
 2. Im Solarmanager den Tesla-Login durchführen (OAuth-Autorisierung)
 3. Fahrzeug auswählen — der Ladestand wird automatisch abgefragt
 
@@ -276,8 +276,8 @@ Die Fahrzeuganbindung ermöglicht es, den aktuellen Ladestand (SoC) abzufragen u
 
 **Einrichtung:**
 1. **Bluelink-Account** (Hyundai) bzw. **Kia Connect Account** mit verknüpftem Fahrzeug erforderlich
-   - Hyundai Bluelink: [bluelink.hyundai.de](https://www.bluelink.hyundai.de/)
-   - Kia Connect: [connect.kia.com](https://www.kia.com/de/kia-connect.html)
+   - Hyundai Bluelink: **bluelink.hyundai.de**
+   - Kia Connect: **connect.kia.com**
 2. Zugangsdaten im Solarmanager eintragen
 
 ### VW, Audi, Skoda, Seat/Cupra — Cloud-API
@@ -286,10 +286,10 @@ Anbindung über die Volkswagen We Connect API (gilt für alle Marken des VW-Konz
 
 **Einrichtung:**
 1. **Volkswagen ID / We Connect Account** mit verknüpftem Fahrzeug erforderlich
-   - VW: [volkswagen.de/id](https://www.volkswagen.de/de/konnektivitaet-und-mobiliaetsdienste/myvolkswagen.html)
+   - VW: **volkswagen.de**
    - Audi: [myaudi.de](https://my.audi.com/)
-   - Skoda: [skoda-connect.com](https://www.skoda-auto.de/konnektivitaet/skoda-connect)
-   - Seat/Cupra: [my.seat.com](https://my.seat.com/) / [my.cupraofficial.com](https://my.cupraofficial.com/)
+   - Skoda: **skoda-connect.com**
+   - Seat/Cupra: **my.seat.com** / **my.cupraofficial.com**
 2. Zugangsdaten im Solarmanager eintragen
 
 ### Opel, Peugeot, Citroën, DS — Cloud-API
@@ -299,9 +299,9 @@ Anbindung über die Stellantis API (ehemals PSA). Gilt für alle Stellantis-Mark
 **Einrichtung:**
 1. Hersteller-Account mit verknüpftem Fahrzeug erforderlich
    - Opel: [myopel.com](https://my.opel.com/)
-   - Peugeot: [mypeugeot.com](https://mypeugeot.peugeot.com/)
-   - Citroën: [mycitroen.com](https://mycitroen.citroen.com/)
-   - DS: [myds.com](https://myds.dsautomobiles.com/)
+   - Peugeot: **mypeugeot.com**
+   - Citroën: **mycitroen.com**
+   - DS: **myds.com**
 2. Zugangsdaten im Solarmanager eintragen
 
 ### Mercedes-Benz — Cloud-API
@@ -325,7 +325,7 @@ Anbindung über die Stellantis API (ehemals PSA). Gilt für alle Stellantis-Mark
 Shelly-Geräte können als schaltbare Verbraucher eingebunden werden. Der Solarmanager schaltet sie abhängig vom PV-Überschuss ein oder aus.
 
 **Einrichtung:**
-1. Shelly-Gerät per WLAN im selben Netzwerk wie den Solarmanager einrichten ([Shelly App](https://www.shelly.com/de/app))
+1. Shelly-Gerät per WLAN im selben Netzwerk wie den Solarmanager einrichten (**Shelly App**)
 2. IP-Adresse des Shelly im Solarmanager eintragen
 3. Leistung des angeschlossenen Verbrauchers konfigurieren
 
@@ -352,7 +352,7 @@ Anbindung der Buderus-Heizung über das KM200-Gateway für Warmwasser-Steuerung.
 1. **KM200-Gateway** muss im selben Netzwerk sein
 2. IP-Adresse und **Gateway-Passwort** im Solarmanager eintragen
 
-> 📖 Buderus KM200: [buderus.de](https://www.buderus.de/de/produkte/regelungen/konnektivitaet)
+> 📖 Buderus KM200: **buderus.de**
 
 ---
 
@@ -363,7 +363,7 @@ Anbindung der Buderus-Heizung über das KM200-Gateway für Warmwasser-Steuerung.
 Professionelle PV-Prognose auf Basis von Satellitendaten und Wettermodellen. Für Privatanwender kostenlos.
 
 **Einrichtung:**
-1. Kostenlosen Account auf [solcast.com](https://toolkit.solcast.com.au/register) anlegen
+1. Kostenlosen Account auf **solcast.com** anlegen
 2. PV-Anlage mit Ausrichtung, Neigung und Leistung konfigurieren (Rooftop Site)
 3. **API-Key** im Solarmanager eintragen
 
