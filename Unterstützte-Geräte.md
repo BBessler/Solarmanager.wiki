@@ -178,7 +178,7 @@ Universelles Ladeprotokoll — kompatibel mit vielen Wallboxen verschiedener Her
 **Einrichtung:**
 1. In der Wallbox-Konfiguration die **OCPP-Backend-URL** auf den Solarmanager setzen:
    ```
-   ws://<solarmanager-ip>:8180/ocpp
+   ws://<solarmanager-ip>:5000/<wallboxname>
    ```
 2. ChargePoint-ID in der Wallbox konfigurieren und im Solarmanager eintragen
 
