@@ -25,5 +25,7 @@ chmod +x setup_docker.sh
 - **[Backup & Restore](Backup-Restore)** — Datenbank sichern und wiederherstellen
 - **[Update Docker](Update-Docker)** — Docker-Installation aktualisieren
 - **[Status prüfen (Docker)](Status-Docker)** — Läuft der Solarmanager? Logs, Update-Ergebnis, Version
+- **[Fehlerbehebung (Docker)](Fehlerbehebung-Docker)** — Docker startet nicht, Container startet immer neu, Oberfläche nicht erreichbar
 - **[Update Nativ](Update-Nativ)** — Native Installation aktualisieren
 - **[Status prüfen (Nativ)](Status-Nativ)** — Läuft der Solarmanager? Logs, Update-Ergebnis, Version
+- **[Fehlerbehebung (Nativ)](Fehlerbehebung-Nativ)** — Dienst startet nicht, Oberfläche nicht erreichbar, Update hängt
