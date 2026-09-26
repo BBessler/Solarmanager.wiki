@@ -24,4 +24,5 @@ chmod +x setup_docker.sh
 - **[Unterstützte Geräte](Unterstützte-Geräte)** — Alle kompatiblen Geräte mit Einrichtungshinweisen
 - **[Backup & Restore](Backup-Restore)** — Datenbank sichern und wiederherstellen
 - **[Update Docker](Update-Docker)** — Docker-Installation aktualisieren
+- **[Status prüfen (Docker)](Status-Docker)** — Läuft der Solarmanager? Logs, Update-Ergebnis, Version
 - **[Update Nativ](Update-Nativ)** — Native Installation aktualisieren

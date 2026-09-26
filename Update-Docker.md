@@ -38,8 +38,11 @@ Das Script:
 
 Falls das Update aus der Solarmanager-Oberfläche heraus angestoßen wird, läuft `update_container.sh` innerhalb des Docker-Containers. Dieses Script:
 - Aktualisiert die Dateien in `/app`
+- Gibt die Dateien danach wieder dem Besitzer von `~/solarmanager/app` zurück, damit `update_docker.sh` sie später überschreiben kann
 - Beendet den Prozess mit `kill -TERM 1`
 - Docker startet den Container durch die `restart: unless-stopped` Policy automatisch neu
+
+Wie das Update ausgegangen ist, zeigt [Status prüfen (Docker)](Status-Docker#3-wie-ist-das-letzte-update-ausgegangen).
 
 ## Versionen prüfen
 
