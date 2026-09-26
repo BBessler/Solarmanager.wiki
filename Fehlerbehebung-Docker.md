@@ -107,14 +107,88 @@ Die installierten Tags stehen in `~/solarmanager/app/.solarmanager_versions`, al
 
 Der Container startet nach der Wiederherstellung von selbst neu, das ist gewollt. Kommt er nicht hoch, im Log nachsehen (oben). Der Stand von vor der Wiederherstellung liegt als Sicherung „Vor Wiederherstellung“ unter **Einstellungen → Datensicherung** und lässt sich genauso zurückspielen.
 
-## MariaDB startet nicht (z. B. nach Stromausfall)
+## Datenbank: nicht erreichbar oder kaputt?
+
+Beides zeigt sich als Fehler beim Start oder als leere Anzeige. Welcher Fall vorliegt, sagt das Backend-Log:
+
+```bash
+cd ~/solarmanager
+docker compose logs --tail=200 solarmanager | grep -iE "mysql|innodb|corrupt|crashed"
+```
+
+| Meldung im Log | Bedeutung |
+|---|---|
+| `Unable to connect to any of the specified MySQL hosts`, `Connection refused` | MariaDB läuft nicht. Nicht kaputt, nur nicht erreichbar. |
+| `Access denied for user 'pi'` | MariaDB läuft, das Passwort passt nicht (siehe Tabelle oben). |
+| `Unknown database 'solardb'` | MariaDB läuft, die Datenbank fehlt (siehe Tabelle oben). |
+| `Index for table '…' is corrupt` (Fehler 1034), `Table '…' is marked as crashed`, `InnoDB: Database page corruption`, `Got error … from storage engine` | Datenbank beschädigt. |
+| `Fatal error encountered during command execution` | Der Connector versteckt den echten Fehler; im Log ein paar Zeilen weiter steht meist einer der obigen. |
+| MariaDB selbst startet nicht, `journalctl -u mariadb` zeigt `InnoDB: Assertion failure` oder `Plugin 'InnoDB' init function returned error` | Datenbank so beschädigt, dass MariaDB den Start abbricht. |
+
+### Schritt 1: Ist MariaDB erreichbar?
+
+```bash
+mysql -u pi -p -e "SELECT 1"
+```
+
+Kommt `Can't connect to local server through socket` oder `Connection refused`, läuft MariaDB nicht:
 
 ```bash
 sudo systemctl status mariadb
-sudo journalctl -u mariadb -n 50 --no-pager
+sudo systemctl enable --now mariadb
+sudo journalctl -u mariadb -n 50 --no-pager     # wenn der Start scheitert
 ```
 
-Meldet das Log beschädigte InnoDB-Tabellen, hilft das Recovery-Script `install/RepairDB.sh` aus dem Backend-Repository. Vorher die Datenbank sichern, sofern MariaDB noch antwortet (siehe [Backup & Restore](Backup-Restore)).
+Startet MariaDB und `SELECT 1` antwortet, war die Datenbank nur nicht erreichbar. Der Solarmanager verbindet sich von selbst wieder.
+
+### Schritt 2: Tabellen prüfen
+
+MariaDB läuft, das Log meldet trotzdem einen Datenbankfehler:
+
+```bash
+mysqlcheck -u pi -p --check solardb
+```
+
+Jede Tabelle meldet `OK` oder den Fehler. Bei einer großen Datenbank (mehrere GB) dauert das einige Minuten bis eine Stunde, der Solarmanager läuft währenddessen weiter.
+
+### Schritt 3: Reparieren
+
+**Nur ein Index ist defekt** (`Index for table 'PVDaten' is corrupt`): Der Index lässt sich neu bauen, ohne Datenverlust und bei laufendem Solarmanager. Welcher es ist, zeigt ein Scan je Index — der defekte bricht mit Fehler 1034 ab:
+
+```sql
+SHOW INDEX FROM PVDaten;
+SELECT COUNT(*) FROM PVDaten FORCE INDEX(PRIMARY);              -- läuft das durch, sind die Daten heil
+SELECT COUNT(*) FROM PVDaten FORCE INDEX(IX_PVDaten_OptionPhotoVoltaikID);
+ALTER TABLE PVDaten DROP INDEX IX_PVDaten_OptionPhotoVoltaikID;
+ALTER TABLE PVDaten ADD INDEX IX_PVDaten_OptionPhotoVoltaikID (OptionPhotoVoltaikID), ALGORITHM=INPLACE, LOCK=NONE;
+```
+
+Der Neubau dauert bei Millionen Zeilen einige Minuten. Bricht er unter Last ab (`Got error 106 … from storage engine InnoDB`), einfach noch einmal ausführen.
+
+**MariaDB startet nicht:** Das Recovery-Script `install/RepairDB.sh` aus dem Backend-Repository startet MariaDB mit `innodb_force_recovery`, exportiert die betroffenen Tabellen und legt sie neu an. Die Tabellen vorher im Script eintragen (`RECOVERY_TABLES`).
+
+**Nichts hilft:** Die letzte Sicherung einspielen (**Einstellungen → Datensicherung**). Dafür muss MariaDB laufen. Startet sie gar nicht mehr, das Datenverzeichnis beiseitelegen und leer neu anlegen — **alle Daten sind danach weg, nur die Sicherung bringt sie zurück:**
+
+```bash
+sudo systemctl stop mariadb
+sudo mv /var/lib/mysql /var/lib/mysql.kaputt
+sudo mariadb-install-db --user=mysql --datadir=/var/lib/mysql
+sudo systemctl start mariadb
+sudo mysql -e "CREATE USER IF NOT EXISTS 'pi'@'%' IDENTIFIED BY 'passwort'; GRANT ALL PRIVILEGES ON *.* TO 'pi'@'%' WITH GRANT OPTION; CREATE DATABASE solardb; CREATE DATABASE ocpp; FLUSH PRIVILEGES;"
+```
+
+Danach den Solarmanager starten, die Sicherung unter **Einstellungen → Datensicherung** hochladen und wiederherstellen.
+
+### Ursache
+
+Auf dem Raspberry Pi steckt hinter einer beschädigten Datenbank fast immer die SD-Karte oder ein Stromausfall beim Schreiben. Hinweise:
+
+```bash
+sudo grep -iE 'corrupt|checksum|crash' /var/log/mysql/error.log | tail -n 40
+df -h /var/lib/mysql
+```
+
+Kommt es wieder, ist die Reparatur nur Symptombehandlung: SD-Karte tauschen oder auf eine USB-SSD umziehen, und die automatische Sicherung einschalten.
 
 ## docker-compose.yml fehlt
 
