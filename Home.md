@@ -26,3 +26,4 @@ chmod +x setup_docker.sh
 - **[Update Docker](Update-Docker)** — Docker-Installation aktualisieren
 - **[Status prüfen (Docker)](Status-Docker)** — Läuft der Solarmanager? Logs, Update-Ergebnis, Version
 - **[Update Nativ](Update-Nativ)** — Native Installation aktualisieren
+- **[Status prüfen (Nativ)](Status-Nativ)** — Läuft der Solarmanager? Logs, Update-Ergebnis, Version

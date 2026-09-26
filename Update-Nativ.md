@@ -44,3 +44,5 @@ cat /var/www/html/.solarmanager_versions
 # INSTALLED_BACKEND="backend-v1.0.0"
 # INSTALLED_FRONTEND="frontend-v1.0.0"
 ```
+
+Wie ein Update ausgegangen ist und ob der Solarmanager läuft, zeigt [Status prüfen (Nativ)](Status-Nativ).

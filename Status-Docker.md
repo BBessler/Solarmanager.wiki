@@ -131,4 +131,4 @@ docker compose restart solarmanager
 
 ---
 
-Siehe auch: [Update Docker](Update-Docker) · [Installation mit Docker](Installation-Docker)
+Siehe auch: [Update Docker](Update-Docker) · [Installation mit Docker](Installation-Docker) · [Status prüfen (Nativ)](Status-Nativ)
