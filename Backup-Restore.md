@@ -1,5 +1,34 @@
 # Backup & Restore
 
+## Über die Oberfläche (empfohlen)
+
+Unter **Einstellungen → Datensicherung** lassen sich Sicherungen erstellen, herunterladen, hochladen und wiederherstellen. Dort wird auch die automatische Sicherung eingestellt: Uhrzeit, Wochentage, wie viele Sicherungen bleiben, und ob eine Kopie auf einen USB-Datenträger oder per SFTP/FTP/FTPS auf einen Server geht.
+
+- Gesichert werden `solardb` und `ocpp`.
+- Ablage: nativ `/var/backups/solarmanager`, Docker `~/solarmanager/app/backups`. Der Ordner lässt sich unter „Ablage“ ändern; im Docker-Setup nur unterhalb von `/app` oder `/media`, sonst gehen die Sicherungen beim Neubau des Containers verloren.
+- Vor jeder Wiederherstellung wird der aktuelle Stand automatisch gesichert (Eintrag „Vor Wiederherstellung“). Damit lässt sie sich rückgängig machen.
+- Hochladen nimmt eigene Sicherungen (`.tar`) und einfache Dumps von `solardb` (`.sql`, `.sql.gz`) an, zum Beispiel vom alten Cron-Backup oder von einem anderen System beim Umzug.
+
+### Docker: bestehende Installation nachrüsten
+
+Neue Installationen bringen alles mit. Bei einer bestehenden Docker-Installation:
+
+1. Für den USB-Stick in `~/solarmanager/docker-compose.yml` beim Dienst `solarmanager` unter `volumes:` ergänzen:
+   ```yaml
+         - /media:/media:rslave
+   ```
+2. `Dockerfile` aktualisieren und neu bauen (bringt den MariaDB-Client mit):
+   ```bash
+   cd ~/solarmanager
+   curl -fsSL https://raw.githubusercontent.com/BBessler/Solarmanager/main/docker/Dockerfile -o Dockerfile
+   docker compose build solarmanager && docker compose up -d
+   ```
+   Ohne Neubau installiert die Datensicherung den Client beim ersten Lauf selbst nach (Internet nötig, hält bis zum nächsten Neubau des Containers).
+
+Der USB-Stick muss im Docker-Setup auf dem Host eingehängt sein, zum Beispiel unter `/media/solarmanager-usb`. Diesen Pfad dann in der Oberfläche wählen.
+
+## Manuell auf der Kommandozeile
+
 Backup von einem bestehenden Solarmanager ziehen und auf einem neuen System einspielen.
 
 MariaDB läuft in beiden Installationsvarianten (Docker und Nativ) direkt auf dem Host — alle Befehle funktionieren ohne Docker-Umwege.

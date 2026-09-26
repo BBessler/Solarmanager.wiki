@@ -44,6 +44,44 @@ Falls das Update aus der Solarmanager-Oberfläche heraus angestoßen wird, läuf
 
 Wie das Update ausgegangen ist, zeigt [Status prüfen (Docker)](Status-Docker#3-wie-ist-das-letzte-update-ausgegangen).
 
+## docker-compose.yml fehlt
+
+Das Update bricht dann mit `docker-compose.yml nicht gefunden` ab. Zwei Wege:
+
+### Nur die Datei nachladen
+
+Wenn `.env` und `Caddyfile` in `~/solarmanager` noch vorhanden sind:
+
+```bash
+cd ~/solarmanager
+curl -fsSL https://raw.githubusercontent.com/BBessler/Solarmanager/main/docker/docker-compose.yml -o docker-compose.yml
+docker compose up -d
+```
+
+Ohne SSL (Installation mit „SSL deaktiviert“) vorher die Zeile `"443:443"` aus der Datei entfernen:
+
+```bash
+sed -i '/"443:443"/d' docker-compose.yml
+```
+
+### Setup erneut ausführen
+
+Wenn mehr fehlt (`.env`, `Caddyfile`, `Dockerfile`), einfach das Setup noch einmal laufen lassen:
+
+```bash
+wget -O setup_docker.sh https://raw.githubusercontent.com/BBessler/Solarmanager/main/install/setup_docker.sh
+chmod +x setup_docker.sh
+./setup_docker.sh
+```
+
+Das ist gefahrlos, die Daten bleiben erhalten:
+
+- MariaDB läuft auf dem Host, die Datenbank wird nicht angefasst.
+- Der Ordner `app/` wird nur überschrieben, `app/backups` (Sicherungen) bleibt.
+- **Dasselbe DB-Passwort eingeben wie bei der ersten Installation.** Sonst ändert das Setup das Passwort des MariaDB-Benutzers `pi` auf das neue.
+- `.env`, `Caddyfile` und das Portainer-Passwort werden neu gesetzt, die SSL-Art wird erneut abgefragt.
+- Installiert wird die neueste Stable-Version. Eine Beta danach über die Oberfläche neu wählen.
+
 ## Versionen prüfen
 
 ```bash
