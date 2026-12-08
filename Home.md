@@ -4,12 +4,13 @@ Energiemanagementsystem zur intelligenten Steuerung von PV-Anlagen, Wallboxen, B
 
 ## Installation
 
-Es gibt zwei Installationswege:
+Es gibt drei Installationswege:
 
 | Variante | Beschreibung |
 |----------|-------------|
 | **[Installation mit Docker](Installation-Docker)** | MariaDB nativ, Backend + Caddy + Portainer in Docker |
 | **[Native Installation](Installation-Nativ)** | Alles direkt auf dem System (Apache, .NET, MariaDB) |
+| **[Installation auf TrueNAS](Installation-TrueNAS)** | Als Custom App auf TrueNAS SCALE: MariaDB, Backend und Caddy in Docker |
 
 ### Schnellstart (Docker)
 
