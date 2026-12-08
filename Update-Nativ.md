@@ -33,7 +33,7 @@ Das Script:
 ## Bestimmte Version installieren
 
 ```bash
-./update_solarmanager.sh --backend-version=backend-v1.2.3 --frontend-version=frontend-v1.2.3
+./update_solarmanager.sh --backend-version=backend-2026.12.01 --frontend-version=frontend-2026.12.01
 ```
 
 ## Versionen prüfen
@@ -41,8 +41,8 @@ Das Script:
 ```bash
 cat /var/www/html/.solarmanager_versions
 # Ausgabe:
-# INSTALLED_BACKEND="backend-v1.0.0"
-# INSTALLED_FRONTEND="frontend-v1.0.0"
+# INSTALLED_BACKEND="backend-2026.12.01"
+# INSTALLED_FRONTEND="frontend-2026.12.01"
 ```
 
 Wie ein Update ausgegangen ist und ob der Solarmanager läuft, zeigt [Status prüfen (Nativ)](Status-Nativ).

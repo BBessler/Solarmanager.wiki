@@ -31,7 +31,7 @@ Das Script:
 ## Bestimmte Version installieren
 
 ```bash
-./update_docker.sh --backend-version=backend-v1.2.3 --frontend-version=frontend-v1.2.3
+./update_docker.sh --backend-version=backend-2026.12.01 --frontend-version=frontend-2026.12.01
 ```
 
 ## Update innerhalb des Containers
@@ -87,6 +87,6 @@ Das ist gefahrlos, die Daten bleiben erhalten:
 ```bash
 cat ~/solarmanager/app/.solarmanager_versions
 # Ausgabe:
-# INSTALLED_BACKEND="backend-v1.0.0"
-# INSTALLED_FRONTEND="frontend-v1.0.0"
+# INSTALLED_BACKEND="backend-2026.12.01"
+# INSTALLED_FRONTEND="frontend-2026.12.01"
 ```

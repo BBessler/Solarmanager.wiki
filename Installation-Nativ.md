@@ -17,12 +17,13 @@ chmod +x setup_solarmanager.sh
 ./setup_solarmanager.sh
 ```
 
-Das Script fragt zwei Dinge ab:
+Das Script fragt drei Dinge ab:
 
 | Eingabe | Standard | Beschreibung |
 |---------|----------|-------------|
 | Hostname/IP | `solarmanager.local` | Erreichbarkeit im Netzwerk |
 | DB-Passwort | `solarmanager` | MariaDB Root-Passwort |
+| SSL-Modus | `1` | `1` selbstsigniertes Zertifikat (lokales Netz), `2` Let's Encrypt (nur öffentliche Domain, fragt zusätzlich eine E-Mail-Adresse ab), `3` kein SSL (nur HTTP) |
 
 ## Was das Script macht
 
@@ -62,11 +63,17 @@ Installiert die Basispakete:
 | 3306 | MariaDB |
 | 5000 | .NET Backend (intern) |
 
+> **Hinweis:** Port 3306 (MariaDB) wird für das ganze Heimnetz geöffnet. Port 1883 (MQTT) wird **nicht**
+> geöffnet, siehe [MQTT](#mqtt-port-1883).
+
 ### 6. SSL-Zertifikat (63%)
 
-- Generiert ein Self-Signed-Zertifikat (10 Jahre gültig)
-- Gespeichert unter `/etc/ssl/solarmanager/`
-- SubjectAltName enthält den Hostname und die IP-Adresse
+Je nach gewähltem SSL-Modus:
+
+- **Selbstsigniert** (Standard): Zertifikat 10 Jahre gültig, gespeichert unter `/etc/ssl/solarmanager/`,
+  SubjectAltName enthält Hostname und IP-Adresse
+- **Let's Encrypt**: Zertifikat per `certbot` für die öffentliche Domain, automatische Verlängerung über `certbot.timer`
+- **Kein SSL**: kein Zertifikat, nur HTTP (Ports 80 und 90)
 
 ### 7. Apache VirtualHosts (66%)
 
@@ -81,7 +88,8 @@ Richtet vier VirtualHosts ein:
 
 ### 8. .NET und Python (80%)
 
-- Installiert .NET 9 Runtime
+- Installiert die ASP.NET Core Runtime, die das Release braucht (derzeit .NET 10), über Microsofts
+  `dotnet-install.sh` nach `/opt/dotnet` (Link `/usr/local/bin/dotnet`)
 - Installiert Python 3 und die Bibliotheken für BMW- und Hyundai/Kia-Fahrzeuganbindung:
   - `hyundai-kia-connect-api`
   - `bimmer_connected`
@@ -118,7 +126,20 @@ Falls eine Datei `solardb.sql` im aktuellen Verzeichnis liegt, wird gefragt, ob 
   Port 453 ──── Apache (HTTPS Backend-Proxy → :5000)
   Port 5000 ─── .NET Backend (Solarmanager.dll)
   Port 3306 ─── MariaDB
+  Port 1883 ─── MQTT-Broker des Backends (Firewall: nicht freigegeben)
 ```
+
+## MQTT (Port 1883)
+
+Das Backend startet einen eigenen MQTT-Broker auf **Port 1883**. Er nimmt PV-Daten über das Topic `PV` entgegen.
+
+- Die Firewall gibt Port 1883 **nicht** frei. Der Broker ist damit nur auf dem Gerät selbst erreichbar.
+  Sollen Geräte aus dem Netz ihn nutzen: `sudo ufw allow 1883/tcp`.
+- Der Broker verlangt **keine Anmeldung**. Port 1883 nie im Router nach außen freigeben.
+- Läuft auf demselben Gerät schon ein anderer MQTT-Broker (z. B. Mosquitto für Home Assistant), belegen beide
+  Port 1883 – einer von beiden startet dann nicht.
+- Für die Anbindung an Home Assistant nutzt der Solarmanager einen **externen** Broker (Home-Assistant-Anbindung in den Einstellungen),
+  nicht den eingebauten.
 
 ## Zugriff nach der Installation
 

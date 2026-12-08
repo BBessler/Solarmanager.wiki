@@ -5,7 +5,7 @@ Das Setup-Script installiert und konfiguriert automatisch:
 - **MariaDB** (nativ auf dem Host)
 - **phpMyAdmin** (Apache auf Port 8081)
 - **Docker** (falls nicht vorhanden)
-- **Solarmanager Backend** (Docker-Container mit .NET 9)
+- **Solarmanager Backend** (Docker-Container mit .NET 10)
 - **Caddy** (Reverse-Proxy mit automatischem HTTPS)
 - **Portainer** (Docker-Management UI)
 
@@ -30,12 +30,13 @@ chmod +x setup_docker.sh
 ./setup_docker.sh
 ```
 
-Das Script fragt zwei Dinge ab:
+Das Script fragt drei Dinge ab:
 
 | Eingabe | Standard | Beschreibung |
 |---------|----------|-------------|
 | Hostname | `solarmanager.local` | Unter welcher Adresse der Solarmanager erreichbar sein soll |
 | DB-Passwort | `solarmanager` | Passwort für den MariaDB-User `pi` |
+| SSL-Modus | `1` | `1` selbstsigniertes Zertifikat (lokales Netz), `2` Let's Encrypt (nur öffentliche Domain, fragt zusätzlich eine E-Mail-Adresse ab), `3` kein SSL (nur HTTP) |
 
 ## Was das Script macht
 
@@ -73,7 +74,7 @@ Bei einem `.local`-Hostname wird Avahi (mDNS) installiert und der Hostname geset
 
 ### 6. Container starten
 
-- Baut das Docker-Image (basiert auf `mcr.microsoft.com/dotnet/aspnet:9.0`)
+- Baut das Docker-Image (basiert auf `mcr.microsoft.com/dotnet/aspnet:10.0-noble`, Ubuntu 24.04)
 - Startet die Container (Solarmanager, Caddy, Portainer)
 - Wartet auf den Health-Check des Backends
 
@@ -93,6 +94,7 @@ Bei einem `.local`-Hostname wird Avahi (mDNS) installiert und der Hostname geset
   Port 9443 ────── │  Portainer (Docker-Verwaltung)   │
                     └─────────────────────────────────┘
 
+  Port 1883 ────── MQTT-Broker des Backends (Host-Netzwerk, siehe unten)
   Port 8081 ────── Apache + phpMyAdmin (nativ)
   Port 3306 ────── MariaDB (nativ)
 ```
@@ -102,9 +104,20 @@ Bei einem `.local`-Hostname wird Avahi (mDNS) installiert und der Hostname geset
 | Datei | Beschreibung |
 |-------|-------------|
 | `docker-compose.yml` | Container-Konfiguration |
-| `Dockerfile` | Image-Definition (basierend auf .NET 9 + Python) |
+| `Dockerfile` | Image-Definition (basierend auf .NET 10 + Python) |
 | `Caddyfile` | Reverse-Proxy-Konfiguration |
 | `.env` | Umgebungsvariablen (Hostname, IP, DB-Passwort) |
+
+## MQTT (Port 1883)
+
+Das Backend startet einen eigenen MQTT-Broker auf **Port 1883**. Er nimmt PV-Daten über das Topic `PV` entgegen.
+
+- Der Container läuft im Host-Netzwerk, der Broker ist damit **im ganzen Heimnetz erreichbar**.
+- Der Broker verlangt **keine Anmeldung**. Port 1883 deshalb nie im Router nach außen freigeben.
+- Läuft auf demselben Gerät schon ein anderer MQTT-Broker (z. B. Mosquitto für Home Assistant), belegen beide
+  Port 1883 – einer von beiden startet dann nicht. Den anderen Broker auf ein anderes Gerät oder einen anderen Port legen.
+- Für die Anbindung an Home Assistant nutzt der Solarmanager einen **externen** Broker (Home-Assistant-Anbindung in den Einstellungen),
+  nicht den eingebauten.
 
 ## Zugriff nach der Installation
 
