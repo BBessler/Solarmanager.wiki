@@ -16,7 +16,7 @@ Ein Raspberry Pi ist dafür nicht nötig. Grundlage der Anleitung ist eine laufe
 - Ein Pool für die App-Daten, in den Beispielen `tank` – überall durch den eigenen Pool-Namen ersetzen
 - Zugriff auf die TrueNAS-Shell: **System → Shell** (als `root`, alternativ `sudo -i`)
 - Auf dem TrueNAS frei: Port **8080** (Oberfläche), **5080** und **3306** (nur intern genutzt) sowie
-  **1883** und **8883** (eingebauter MQTT-Broker des Solarmanagers)
+  **1883** (eingebauter MQTT-Broker des Solarmanagers)
 
 > **MQTT:** Läuft auf dem TrueNAS schon ein MQTT-Broker (z. B. die App Mosquitto auf 1883), belegen beide
 > denselben Port. Dann den Solarmanager-Broker nicht nutzen bzw. den anderen Broker auf einen anderen Port legen.
